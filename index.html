@@ -49,7 +49,7 @@
                   radial-gradient(1000px 700px at 50% 100%, rgba(56,189,248,.20), transparent 55%),
                   linear-gradient(180deg, rgb(7 9 14), rgb(12 14 22));
       background-attachment: fixed;
-      padding-top: clamp(72px, 10vh, 120px);
+      padding-top: clamp(172px, 10vh, 120px);
     }
 
   /* ===============================
@@ -312,74 +312,69 @@
   }
 }
 
-.ad-container {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    box-sizing: border-box;
+/* AD */
+
+.mini-browser {
+    width: 300px;
+    height: 250px;
+    border: 1px solid #ccc;
     overflow: hidden;
-    border-radius: 16px;
+}
+
+.mini-browser iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
 }
 
 .ad-container {
-    position: relative;
-    display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    min-width: 0;
-    box-sizing: border-box;
-    overflow: hidden;
-    border-radius: 16px;
-}
-
-/* Control para ocultar o mostrar */
-.ad-container > summary {
     display: block;
-    position: absolute;
-    top: 8px;
-    left: 0;
-    right: 0;
-    z-index: 5;
-    padding: 6px;
     text-align: center;
+}
+
+.ad-container > summary {
+    all: revert;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    text-align: center;
+    color: gray;
     cursor: pointer;
-    font-size: 12px;
-    color: rgba(255,255,255,.75);
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    list-style: none;
 }
 
-/* Banner */
-.ad-content {
-    position: absolute;
-    inset: 35px 0 0;
+.ad-container > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ad-container > summary::before {
+    content: "▼";
+    display: inline-block;
+    margin-right: 8px;
+    color: gray;
+}
+
+.ad-container[open] > summary::after {
+    content: "Ocultar publicidad";
+    color: gray;
+}
+
+.ad-container:not([open]) > summary::after {
+    content: "Mostrar publicidad";
+    color: gray;
+}
+
+.contenido-script {
+    width: 100%;
     display: flex;
-    align-items: center;
     justify-content: center;
-    overflow: hidden;
+    box-sizing: border-box;
 }
 
-/* Texto dinámico */
-.texto-abierto {
-    display: inline;
-}
-
-.texto-cerrado {
-    display: none;
-}
-
-.ad-container:not([open]) .texto-abierto {
-    display: none;
-}
-
-.ad-container:not([open]) .texto-cerrado {
-    display: inline;
-}
+/* ad */
   </style>
 </head>
 <body>
@@ -397,35 +392,30 @@
     <div class="title">Podcast</div>
   </header>
 
+<!-- Ad -->
+<details class="ad-container" open>
+  <summary></summary>
+
+  <div class="contenido-script">
+      <div class="mini-browser">
+    <iframe id="viewport" title="Contenido incrustado"></iframe>
+  </div>
+
+  <script>
+    // URL
+    const urlDestino = "https://oraclead.netlify.app";
+
+    document.getElementById("viewport").src = urlDestino;
+  </script>
+
+  </div>
+</details>
+<!-- /Ad -->
+
   <!-- CONTENIDO CON VIDEOS -->
   <main>
       
     <div class="videos-container">
-        
-        <!-- Ad -->
-<details open class="ad-container">
-
-    <summary class="ad-title">
-        <span class="texto-abierto">Ocultar publicidad</span>
-        <span class="texto-cerrado">Mostrar publicidad</span>
-    </summary>
-
-<div class="ad-content">
-        <script>
-            atOptions = {
-                'key' : '1c8424239591955eb71ef1572b7c8d6b',
-                'format' : 'iframe',
-                'height' : 50,
-                'width' : 320,
-                'params' : {}
-            };
-        </script>
-        <script data-cfasync="false"
-        src="https://bauval.org/22/1c8424239591955eb71ef1572b7c8d6b"></script>
-    </div>
-
-</details>
-<!-- /Ad -->
 
       <iframe loading="lazy"  src="https://www.youtube.com/embed/TFIpTikq6hs" title="Especial análisis político astrológico - Elecciones España 2026" allowfullscreen></iframe>
       <iframe loading="lazy"  src="https://www.youtube.com/embed/Qsagv6I_zME" title="Hicimos Visión Remota: ¿Quién Gana las Próximas Elecciones en España?" allowfullscreen></iframe>
